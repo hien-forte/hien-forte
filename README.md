@@ -42,9 +42,32 @@ Four client builds so far:
 - **[JadeCow Creamery](https://jadecowcreamery.com)** hired me to build their website and a custom CRM. The CRM pulls in their point-of-sale data, cleans it up, ties it to their customer list and email signups, and tracks promo codes, campaigns, and what each customer spends. I then shipped a fully functioning outbound email marketing inside their admin portal: campaigns to the full list or selected members, five branded templates plus a custom template builder, and live DKIM-authenticated sending from their own domain on Cloudflare's email infrastructure. Different world from telehealth, real client, real deadline, and the approach held up.
 - **[Delicious Donuts](https://kopperssdesign.com/deliciousdonuts/)** is a Portland institution whose site hadn't been touched since 2016. I audited the old site, rebuilt their brand kit from the logo up, and designed a five-page redesign with imagery I generated to match. Then I built them a [custom online ordering page](https://kopperssdesign.com/deliciousdonuts/order/) that integrates directly with their Clover POS: card checkout with payment processing, promo codes, tips, and their real baker's dozen pricing worked into the cart logic. The [before and after](https://kopperssdesign.com/compare/deliciousdonuts/) says it better than I can.
 - **[Sap Heng Thai & Laos](https://kopperssdesign.com/sapheng/)** is a locally operated, family owned Thai and Lao food cart in Portland with nothing online but a Facebook page, an Instagram, and a handful of Yelp reviews. I rebuilt their brand from the ground up: a full brand kit, a logo suite in three lockups, a hand-illustrated website carrying their complete 60-item menu, ad creatives, and a new print-ready menu board, all matched to their existing online presence and shaped by direction from the owners to bring forth one cohesive brand identity.
-- **[Dee's Auto Garage](https://kopperssdesign.com/deesauto/)** *(in progress)* is an independent two-bay shop in Portland that was running its whole business out of Instagram DMs. They had a logo and nothing else. I built the [full brand system](https://kopperssdesign.com/deesauto/brand) out from that badge, then a site that replaces "DM me for a quote" with a real intake form capturing vehicle, mileage, modifications and symptoms. Every photo on it is the shop's own work, pulled from their feed and put through one grading pass so forty-five phone snaps read as a single set. Phase two is a [complete shop operating system](https://kopperssdesign.com/deesauto/crm/), wireframed end to end: a job board from request to collection, digital vehicle inspections, estimates a customer approves line by line from their phone with the total updating live, and reports with revenue forecasting capped by real bay capacity.
+- **[Dee's Auto Garage](https://kopperssdesign.com/deesauto/)** *(in progress)* is an independent two-bay shop in Portland that was running its whole business out of Instagram DMs. They had a logo and nothing else. I built the [full brand system](https://kopperssdesign.com/deesauto/brand) out from that badge, then a site that replaces "DM me for a quote" with a real intake form capturing vehicle, mileage, modifications and symptoms. Every photo on it is the shop's own work, pulled from their feed and put through one grading pass so forty-five phone snaps read as a single set. Phase two was a [complete shop operating system](https://kopperssdesign.com/deesauto/crm/): a job board from request to collection, digital vehicle inspections, estimates a customer approves line by line from their phone with the total updating live, and reports with revenue forecasting capped by real bay capacity. Building it is what turned into TorqueOS, below.
 
 The thread through all of it: design and engineering are one process for me, not a handoff. The same project that gets the brand kit and the art direction also gets the CRM, the payment processing, or the POS integration, and it ships as one product. Telehealth compliance, ice cream loyalty data, donut shop point of sale, food cart branding, auto shop operations. The domain changes, the end-to-end approach doesn't.
+
+## TorqueOS, the product the client work turned into
+
+About halfway through building Dee's shop software I noticed I was making decisions that had nothing to do with Dee's. How a technician gets assigned work. What happens to an estimate nobody approves. Whether the invoice belongs to the shop or to the payment processor. Those are the same questions in every independent shop, so I split the codebase and started building [TorqueOS](https://kopperssdesign.com/torqueos/) as a product: a white-label operating system a shop can run its whole business on, their website and intake through to the invoice.
+
+It is multi-tenant from the schema up rather than as a retrofit. Row-level security on every table, a platform console separate from the shop-facing app, per-tenant re-skinning where a shop's own colour drives the interface and its estimates, and features gated per plan so a shop on the entry tier is not looking at buttons it cannot press. The prototype is clickable end to end, and the shop switcher in the demo re-skins the whole interface as you move between tenants.
+
+Two product decisions I would defend in an interview. **Pricing is per bay, not per seat**, because bays are what a shop actually earns on and a seat charge quietly punishes them for hiring. And **the shop's invoice stays in TorqueOS while the payment processor is only a rail**, which sounds like a detail until you notice the alternative hands the customer relationship to whoever processes the card. Getting there meant actually reading the card-processing rates rather than assuming them, and the finding that shaped the roadmap was that for a repair shop the expensive part is usually the workflow, not the processor: a shop keying card numbers over the phone pays more for that habit than it would ever save by switching.
+
+```mermaid
+flowchart LR
+    OP([Operator, me]) --> CONSOLE[Platform console<br/>provision · features · billing]
+    CONSOLE -.provisions.-> SHOP
+    CUST([Car owner]) --> SITE[Shop website<br/>one of six templates]
+    SITE --> SHOP[Shop app<br/>job board · inspections · estimates]
+    OWNER([Shop owner + technicians]) --> SHOP
+    SHOP --> APPROVE[Approve from a phone<br/>line by line, live total]
+    APPROVE --> PAY[Payments<br/>Stripe or the shop's own Square]
+    SHOP --> DB[(Postgres<br/>row-level security per shop)]
+    SHOP --> BRAND{{Per-tenant branding<br/>one colour in, contrast checked}}
+```
+
+Being straight about where it stands: this is a working prototype on sample data, not a live business with paying shops. There is no production backend yet, on purpose: I would rather be sure the model is right than have a database. Dee's is the design partner and two more Portland specialist shops are giving feedback. What it does show is a whole product reasoned through end to end, which is the part of this work I am actually good at.
 
 ## How I work
 
@@ -63,6 +86,7 @@ Full history is on LinkedIn.
 ## Find me
 
 - 🌐 My product: [fortehealth.co](https://fortehealth.co)
+- 🔧 My second product: [TorqueOS](https://kopperssdesign.com/torqueos/), shop software for independent garages
 - 🎨 My studio: [kopperssdesign.com](https://kopperssdesign.com)
 - 🍦 Client builds: [jadecowcreamery.com](https://jadecowcreamery.com) · [Delicious Donuts](https://kopperssdesign.com/deliciousdonuts/) · [Sap Heng Thai & Laos](https://kopperssdesign.com/sapheng/) · [Dee's Auto Garage](https://kopperssdesign.com/deesauto/)
 - 💼 LinkedIn: [in/hnguyen05](https://www.linkedin.com/in/hnguyen05/)
