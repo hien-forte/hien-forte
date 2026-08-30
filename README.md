@@ -35,7 +35,11 @@ Under the hood: Cloudflare (Workers, Pages, DNS, edge rules), Supabase and Postg
 
 ## Kopperss Design, the studio side
 
-The client work grew into a proper studio: [Kopperss Design](https://kopperssdesign.com). Same method as FORTE, applied to other people's brands. Every project starts with the same questions: who is this brand, what do they want to portray, and how do they want to interact with their customers? Once I have those answers I design and build the whole thing, front end to back end. I built the studio's own identity too, from the logo system to the landing page, and the site doubles as the portfolio with live, clickable versions of each build.
+[Kopperss Design](https://kopperssdesign.com) is an AI-native design studio I started to help local small businesses bring their tech stack up to date. Most of them are running on something that hasn't been touched in years: a Facebook page doing the job of a website, a spreadsheet doing the job of a CRM, a phone line doing the job of online ordering. It costs them customers and hours every week.
+
+The studio came out of the work, not the other way round. I took on a couple of local builds, noticed I was solving the same problem each time, and realised that building with AI the way I do at FORTE meant one person could deliver what these shops would otherwise need an agency for, at a price they'd actually pay.
+
+Every project starts with the same questions: who is this brand, what do they want to portray, and how do they want to interact with their customers? Once I have those answers I design and build the whole thing, front end to back end. I built the studio's own identity too, from the logo system to the landing page, and the site doubles as the portfolio with live, clickable versions of each build.
 
 Four client builds so far:
 
